@@ -13,13 +13,13 @@ export const Hero = () => (
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="#shop"
-            className="inline-flex items-center gap-2 rounded-none border border-accent bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-foreground transition-colors"
+            className="inline-flex items-center gap-2 border border-[#007BFF] bg-[#007BFF] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0056B3] transition-colors"
           >
             Shop products <ArrowRight className="h-4 w-4" />
           </a>
           <a
             href="#business"
-            className="inline-flex items-center gap-2 rounded-none border border-white bg-transparent px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-[#0B0F19] transition-colors"
+            className="inline-flex items-center gap-2 border border-[#007BFF] bg-transparent px-6 py-3 text-sm font-semibold text-[#007BFF] hover:bg-[#007BFF] hover:text-white transition-colors"
           >
             Business solutions
           </a>
