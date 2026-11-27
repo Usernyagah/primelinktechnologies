@@ -8,6 +8,7 @@ import {
   SEED_PRODUCT_SLUGS,
   SITE_URL,
   STATIC_SITEMAP_ROUTES,
+  slugifyProductName,
 } from "../api/lib/sitemap-data";
 import { getAdminFirestore } from "../api/lib/firebase-admin";
 
@@ -46,7 +47,10 @@ async function getProductSlugs(): Promise<string[]> {
 
     return snapshot.docs.map((doc) => {
       const data = doc.data();
-      return data.slug || doc.id;
+      return (
+        (typeof data.slug === "string" && data.slug) ||
+        slugifyProductName(data.name, doc.id)
+      );
     });
   } catch (error) {
     console.warn("Prerender: failed to fetch product slugs from Firestore, using seed slugs", error);

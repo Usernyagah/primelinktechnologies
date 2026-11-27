@@ -112,7 +112,14 @@ export const productsApi = {
       return normalizeProduct({ id: doc.id, ...doc.data() });
     }
 
-    return null;
+    // Fallback: some Firestore docs may not have a `slug` field stored.
+    // Match against the slug derived from each product's name/id.
+    const allSnapshot = await getDocs(productsRef);
+    const match = allSnapshot.docs
+      .map((d) => normalizeProduct({ id: d.id, ...d.data() }))
+      .find((p) => p.slug === id || p.id === id);
+
+    return match ?? null;
   },
 
   create: async (data: Product) => {

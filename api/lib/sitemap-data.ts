@@ -22,3 +22,15 @@ export const STATIC_SITEMAP_ROUTES = [
 ] as const;
 
 export const SITE_URL = "https://primelinktechnologies.co.ke";
+
+/** Mirrors the slug derivation in src/lib/product-utils.ts normalizeProduct. */
+export function slugifyProductName(name: unknown, fallback: string): string {
+  if (typeof name === "string" && name.trim()) {
+    const slug = name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    if (slug) return slug;
+  }
+  return fallback;
+}
