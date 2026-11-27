@@ -1,4 +1,3 @@
-import heroImg from "@/assets/hero-devices.jpg";
 import { ArrowRight } from "lucide-react";
 
 export const Hero = () => (
@@ -43,7 +42,7 @@ export const Hero = () => (
       <div className="lg:col-span-6 relative">
         <div className="relative overflow-hidden border border-gray-700">
           <img
-            src={heroImg}
+            src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=80"
             alt="Smartphone, tablet and laptop — Prime Link Technologies product range"
             width={1920}
             height={1080}
