@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer";
 import {
   SEED_PRODUCT_SLUGS,
+  SITE_URL,
   STATIC_SITEMAP_ROUTES,
 } from "../api/lib/sitemap-data";
 import { getAdminFirestore } from "../api/lib/firebase-admin";
@@ -93,6 +94,50 @@ function startStaticServer(): Promise<{ server: Server; baseUrl: string }> {
   });
 }
 
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function buildSitemapXml(
+  routes: { path: string; changefreq: string; priority: number }[],
+  productSlugs: string[]
+): string {
+  const lastmod = new Date().toISOString();
+  const staticEntries = routes.map(
+    (route) => `  <url>
+    <loc>${escapeXml(`${SITE_URL}${route.path === "/" ? "" : route.path}`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${route.changefreq}</changefreq>
+    <priority>${route.priority.toFixed(1)}</priority>
+  </url>`
+  );
+  const productEntries = productSlugs.map(
+    (slug) => `  <url>
+    <loc>${escapeXml(`${SITE_URL}/products/${slug}`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`
+  );
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...staticEntries, ...productEntries].join("\n")}
+</urlset>
+`;
+}
+
+async function writeStaticSitemap(productSlugs: string[]): Promise<void> {
+  const xml = buildSitemapXml([...STATIC_SITEMAP_ROUTES], productSlugs);
+  await writeFile(path.join(DIST_DIR, "sitemap.xml"), xml, "utf8");
+  console.log("Wrote dist/sitemap.xml");
+}
+
 async function main() {
   const productSlugs = await getProductSlugs();
   const routes = Array.from(
@@ -103,6 +148,12 @@ async function main() {
   );
 
   console.log(`Prerendering ${routes.length} routes...`);
+
+  // Write sitemap.xml before launching the browser so it exists even if
+  // prerendering fails — the static file is served directly by Vercel.
+  await writeStaticSitemap(productSlugs).catch((error) => {
+    console.error("Failed to write static sitemap.xml:", error);
+  });
 
   const { server, baseUrl } = await startStaticServer();
 

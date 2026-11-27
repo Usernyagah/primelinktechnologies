@@ -35,10 +35,12 @@ function escapeXml(value: string): string {
 }
 
 function buildSitemapXml(urls: { loc: string; changefreq: string; priority: number }[]): string {
+  const lastmod = new Date().toISOString();
   const urlEntries = urls
     .map(
       (entry) => `  <url>
     <loc>${escapeXml(entry.loc)}</loc>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority.toFixed(1)}</priority>
   </url>`
