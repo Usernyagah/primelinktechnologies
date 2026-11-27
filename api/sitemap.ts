@@ -1,24 +1,27 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import {
-  SEED_PRODUCT_IDS,
+  SEED_PRODUCT_SLUGS,
   SITE_URL,
   STATIC_SITEMAP_ROUTES,
 } from "./lib/sitemap-data";
 import { getAdminFirestore } from "./lib/firebase-admin";
 
-async function getProductIds(): Promise<string[]> {
+async function getProductSlugs(): Promise<string[]> {
   if (!process.env.FIREBASE_SERVICE_ACCOUNT) {
-    return [...SEED_PRODUCT_IDS];
+    return [...SEED_PRODUCT_SLUGS];
   }
 
   try {
     const snapshot = await getAdminFirestore().collection("products").get();
-    if (snapshot.empty) return [...SEED_PRODUCT_IDS];
+    if (snapshot.empty) return [...SEED_PRODUCT_SLUGS];
 
-    return snapshot.docs.map((doc) => doc.id);
+    return snapshot.docs.map((doc) => {
+      const data = doc.data();
+      return data.slug || doc.id;
+    });
   } catch (error) {
     console.error("Sitemap: failed to fetch products from Firestore", error);
-    return [...SEED_PRODUCT_IDS];
+    return [...SEED_PRODUCT_SLUGS];
   }
 }
 
@@ -49,7 +52,7 @@ ${urlEntries}
 }
 
 export default async function handler(_req: VercelRequest, res: VercelResponse) {
-  const productIds = await getProductIds();
+  const productSlugs = await getProductSlugs();
 
   const urls = [
     ...STATIC_SITEMAP_ROUTES.map((route) => ({
@@ -57,8 +60,8 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
       changefreq: route.changefreq,
       priority: route.priority,
     })),
-    ...productIds.map((id) => ({
-      loc: `${SITE_URL}/product/${id}`,
+    ...productSlugs.map((slug) => ({
+      loc: `${SITE_URL}/products/${slug}`,
       changefreq: "weekly",
       priority: 0.8,
     })),

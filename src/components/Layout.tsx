@@ -5,6 +5,7 @@ import { Footer } from "./site/Footer";
 import { CartDrawer } from "./site/CartDrawer";
 import { pageViewsApi } from "@/lib/db";
 import { createAnalyticsIdentity } from "@/lib/analytics";
+import { Helmet } from "react-helmet-async";
 
 const WHATSAPP_NUMBER = "254703617164";
 
@@ -80,8 +81,50 @@ export const Layout = () => {
     };
   }, [pathname, analyticsIdentity]);
 
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://primelinktechnologies.co.ke/#localbusiness",
+    name: "Prime Link Technologies",
+    description: "Reliable tech solutions for business and personal use — devices, fiscal hardware and business software, supplied and supported across Kenya.",
+    url: "https://primelinktechnologies.co.ke",
+    telephone: "+254703617164",
+    email: "info@primelinktechnologies.co.ke",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Tom Mboya Street, F&F Building, Shop U12",
+      addressLocality: "Nairobi",
+      addressCountry: "KE",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: -1.286389,
+      longitude: 36.817223,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "08:00",
+        closes: "18:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Sunday"],
+        opens: "10:00",
+        closes: "16:00",
+      },
+    ],
+    priceRange: "KES",
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(localBusinessSchema)}
+        </script>
+      </Helmet>
       <Navbar query={query} onSearch={setQuery} />
       <main className="flex-1">
         <Outlet context={{ query }} />

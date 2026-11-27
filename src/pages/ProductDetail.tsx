@@ -10,6 +10,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Plus, ShoppingBag, CheckCircle, X
 import { cn } from "@/lib/utils";
 import { PageSEO } from "@/components/PageSEO";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo/site-config";
+import { Helmet } from "react-helmet-async";
 
 const ProductDetail = () => {
   const { id, slug } = useParams<{ id: string; slug: string }>();
@@ -71,6 +72,30 @@ const ProductDetail = () => {
   const productTitle = `${product.name} | Prime Link Technologies Kenya`;
   const productDescription = `${product.name} — ${product.specs}. ${formatKES(product.price)}. Buy from Prime Link Technologies with warranty and business support.`;
 
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `https://primelinktechnologies.co.ke/products/${product.slug}`,
+    name: product.name,
+    description: productDescription,
+    image: images.map(img => img.startsWith("http") ? img : `https://primelinktechnologies.co.ke${img}`),
+    brand: {
+      "@type": "Brand",
+      name: "Prime Link Technologies",
+    },
+    offers: {
+      "@type": "Offer",
+      url: `https://primelinktechnologies.co.ke/products/${product.slug}`,
+      priceCurrency: "KES",
+      price: product.price,
+      availability: product.stockStatus === "In Stock" ? "https://schema.org/InStock" : product.stockStatus === "Pre-order" ? "https://schema.org/PreOrder" : "https://schema.org/OutOfStock",
+      seller: {
+        "@type": "Organization",
+        name: "Prime Link Technologies",
+      },
+    },
+  };
+
   return (
     <>
       <PageSEO
@@ -79,6 +104,11 @@ const ProductDetail = () => {
         path={`/products/${product.slug}`}
         ogImage={ogImage}
       />
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(productSchema)}
+        </script>
+      </Helmet>
     <div className="container-px py-10 lg:py-16">
       <Link
         to="/products"

@@ -1,11 +1,11 @@
 /** Seed product IDs used when Firestore is unavailable at build/runtime. */
-export const SEED_PRODUCT_IDS = [
-  "phn-01",
-  "lap-01",
-  "tab-01",
-  "lap-02",
-  "phn-02",
-  "lap-03",
+export const SEED_PRODUCT_SLUGS = [
+  "prime-edge-x9-pro",
+  "prime-studio-14-ultra",
+  "prime-slate-11",
+  "prime-tower-w5",
+  "prime-lite-6",
+  "prime-book-13-air",
 ] as const;
 
 export const STATIC_SITEMAP_ROUTES = [
@@ -13,6 +13,11 @@ export const STATIC_SITEMAP_ROUTES = [
   { path: "/products", changefreq: "weekly", priority: 0.9 },
   { path: "/services", changefreq: "monthly", priority: 0.8 },
   { path: "/about", changefreq: "monthly", priority: 0.7 },
+  { path: "/clients", changefreq: "monthly", priority: 0.7 },
+  { path: "/kra-etr-machines-kenya", changefreq: "monthly", priority: 0.8 },
+  { path: "/business-laptops-nairobi", changefreq: "monthly", priority: 0.8 },
+  { path: "/pos-inventory-software", changefreq: "monthly", priority: 0.8 },
+  { path: "/school-management-system", changefreq: "monthly", priority: 0.8 },
   { path: "/contact", changefreq: "monthly", priority: 0.8 },
 ] as const;
 
