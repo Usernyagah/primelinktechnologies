@@ -15,6 +15,8 @@ export const Layout = () => {
   const analyticsIdentity = useMemo(createAnalyticsIdentity, []);
 
   useEffect(() => {
+    if (navigator.webdriver) return;
+
     const updateSession = () =>
       pageViewsApi
         .heartbeat(
@@ -34,6 +36,8 @@ export const Layout = () => {
   }, [analyticsIdentity]);
 
   useEffect(() => {
+    if (navigator.webdriver) return;
+
     let viewId: string | undefined;
     let isComplete = false;
     const startedAt = Date.now();
