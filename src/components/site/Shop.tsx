@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { productsApi } from "@/lib/db";
-import { categories, Category, Product } from "@/data/products";
+import { categories, Category, Product, products as staticProducts } from "@/data/products";
 import { ProductCard } from "./ProductCard";
 
 const filters: ("All" | "Featured" | Category)[] = ["All", "Featured", ...categories.map((c) => c.name)];
@@ -9,10 +9,13 @@ const filters: ("All" | "Featured" | Category)[] = ["All", "Featured", ...catego
 export const Shop = ({ query }: { query: string }) => {
   const [active, setActive] = useState<(typeof filters)[number]>("All");
 
-  const { data: products = [], isLoading } = useQuery({
+  const { data: apiProducts = [], isLoading } = useQuery({
     queryKey: ["products", active],
     queryFn: () => productsApi.list(active),
   });
+
+  // Use API products if available, otherwise fall back to static products
+  const products = apiProducts.length > 0 ? apiProducts : staticProducts;
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -53,19 +56,11 @@ export const Shop = ({ query }: { query: string }) => {
           </div>
         </div>
 
-        {isLoading ? (
-          <div className="flex justify-center py-20">
-            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-accent"></div>
-          </div>
-        ) : list.length === 0 ? (
-          <p className="text-center text-muted-foreground py-20">No products match your search.</p>
-        ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {list.map((p: Product) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-        )}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {list.map((p: Product) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
       </div>
     </section>
   );

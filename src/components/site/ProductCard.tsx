@@ -25,7 +25,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
 
   return (
     <article className="group card-hover rounded-xl border-2 border-border bg-card overflow-hidden flex flex-col">
-      <Link to={`/product/${product.id}`} className="block flex-1 flex flex-col">
+      <Link to={`/products/${product.slug}`} className="block flex-1 flex flex-col">
         <div className="relative aspect-square overflow-hidden bg-surface">
           <img
             src={images[index]}

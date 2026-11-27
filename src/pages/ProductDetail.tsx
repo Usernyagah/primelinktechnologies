@@ -6,20 +6,22 @@ import { getProductImages } from "@/lib/product-utils";
 import { formatKES } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ChevronLeft, ChevronRight, Plus, ShoppingBag } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Plus, ShoppingBag, CheckCircle, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PageSEO } from "@/components/PageSEO";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo/site-config";
 
 const ProductDetail = () => {
-  const { id } = useParams<{ id: string }>();
+  const { id, slug } = useParams<{ id: string; slug: string }>();
   const { add } = useCart();
   const [imageIndex, setImageIndex] = useState(0);
 
+  const productId = slug || id;
+
   const { data: product, isLoading, isError } = useQuery({
-    queryKey: ["product", id],
-    queryFn: () => productsApi.get(id!),
-    enabled: !!id,
+    queryKey: ["product", productId],
+    queryFn: () => productsApi.get(productId!),
+    enabled: !!productId,
   });
 
   if (isLoading) {
@@ -28,7 +30,7 @@ const ProductDetail = () => {
         <PageSEO
           title="Loading product… | Prime Link Technologies"
           description="View product details at Prime Link Technologies Kenya."
-          path={`/product/${id}`}
+          path={`/products/${slug || id}`}
           noindex
         />
         <div className="container-px py-20 flex justify-center">
@@ -44,7 +46,7 @@ const ProductDetail = () => {
         <PageSEO
           title="Product Not Found | Prime Link Technologies"
           description="This product could not be found. Browse our shop for laptops, phones and tablets."
-          path={`/product/${id}`}
+          path={`/products/${slug || id}`}
           noindex
         />
         <div className="container-px py-20 text-center space-y-4">
@@ -74,7 +76,7 @@ const ProductDetail = () => {
       <PageSEO
         title={productTitle}
         description={productDescription}
-        path={`/product/${product.id}`}
+        path={`/products/${product.slug}`}
         ogImage={ogImage}
       />
     <div className="container-px py-10 lg:py-16">
@@ -149,11 +151,62 @@ const ProductDetail = () => {
           <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">{product.name}</h1>
           <p className="mt-4 text-2xl font-semibold tabular-nums">{formatKES(product.price)}</p>
 
+          <div className="mt-6 space-y-4">
+            <div className="flex items-center gap-2 text-sm">
+              {product.stockStatus === "In Stock" ? (
+                <>
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <span className="text-green-500 font-medium">In Stock</span>
+                </>
+              ) : product.stockStatus === "Out of Stock" ? (
+                <>
+                  <XCircle className="w-5 h-5 text-red-500" />
+                  <span className="text-red-500 font-medium">Out of Stock</span>
+                </>
+              ) : (
+                <>
+                  <CheckCircle className="w-5 h-5 text-yellow-500" />
+                  <span className="text-yellow-500 font-medium">Pre-order</span>
+                </>
+              )}
+            </div>
+
+            {product.warranty && (
+              <div className="flex items-center gap-2 text-sm">
+                <ShoppingBag className="w-5 h-5 text-accent" />
+                <span className="text-foreground">Warranty: {product.warranty}</span>
+              </div>
+            )}
+          </div>
+
           <div className="mt-8 rounded-xl border border-border bg-card p-6">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Specifications
+              Technical Specifications
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-foreground/90">{product.specs}</p>
+            <div className="mt-4 space-y-3">
+              {product.specsDetails ? (
+                Object.entries(product.specsDetails).map(([key, value]) => (
+                  <div key={key} className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                    <span className="text-sm font-medium text-muted-foreground min-w-[120px] capitalize">
+                      {key.replace(/([A-Z])/g, ' $1').trim()}:
+                    </span>
+                    <span className="text-sm text-foreground">{value}</span>
+                  </div>
+                ))
+              ) : (
+                product.specs.split("·").map((spec, index) => {
+                  const parts = spec.trim().split(":");
+                  const label = parts.length > 1 ? parts[0].trim() : `Spec ${index + 1}`;
+                  const value = parts.length > 1 ? parts[1].trim() : spec.trim();
+                  return (
+                    <div key={index} className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                      <span className="text-sm font-medium text-muted-foreground min-w-[120px]">{label}:</span>
+                      <span className="text-sm text-foreground">{value}</span>
+                    </div>
+                  );
+                })
+              )}
+            </div>
           </div>
 
           {product.featured && (
@@ -165,9 +218,10 @@ const ProductDetail = () => {
               size="lg"
               className="flex-1 accent-gradient text-accent-foreground hover:brightness-110"
               onClick={() => add(product)}
+              disabled={product.stockStatus === "Out of Stock"}
             >
               <Plus className="w-5 h-5 mr-2" />
-              Add to cart
+              {product.stockStatus === "Out of Stock" ? "Out of Stock" : "Add to cart"}
             </Button>
             <Button size="lg" variant="outline" asChild className="flex-1">
               <Link to="/contact">Request a quote</Link>

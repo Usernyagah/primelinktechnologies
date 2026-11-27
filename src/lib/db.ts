@@ -94,13 +94,25 @@ export const productsApi = {
 
   get: async (id: string): Promise<Product | null> => {
     if (!isFirebaseConfigured || !db) {
-      const found = seedProducts.find((p) => p.id === id);
+      const found = seedProducts.find((p) => p.id === id || p.slug === id);
       return found ? normalizeProduct({ ...found }) : null;
     }
 
     const snap = await getDoc(doc(db, "products", id));
-    if (!snap.exists()) return null;
-    return normalizeProduct({ id: snap.id, ...snap.data() });
+    if (snap.exists()) {
+      return normalizeProduct({ id: snap.id, ...snap.data() });
+    }
+
+    // Try to find by slug if ID lookup failed
+    const productsRef = collection(db, "products");
+    const slugQuery = query(productsRef, where("slug", "==", id));
+    const slugSnapshot = await getDocs(slugQuery);
+    if (!slugSnapshot.empty) {
+      const doc = slugSnapshot.docs[0];
+      return normalizeProduct({ id: doc.id, ...doc.data() });
+    }
+
+    return null;
   },
 
   create: async (data: Product) => {

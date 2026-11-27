@@ -77,6 +77,7 @@ const App = () => (
                     element={<SectionHome section="contact" metadata={SEO_PAGES.contact} />}
                   />
                   <Route path="/product/:id" element={<ProductDetail />} />
+                  <Route path="/products/:slug" element={<ProductDetail />} />
                   <Route path="/checkout" element={<Checkout />} />
                 </Route>
 
