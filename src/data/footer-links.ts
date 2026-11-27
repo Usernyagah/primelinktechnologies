@@ -23,6 +23,7 @@ export const FOOTER_LINKS = [
     title: "Company", 
     links: [
       { text: "About us", href: "/about" },
+      { text: "Clients", href: "/clients" },
       { text: "Careers", href: "/contact" },
       { text: "Press", href: "/contact" },
       { text: "Partners", href: "/contact" },

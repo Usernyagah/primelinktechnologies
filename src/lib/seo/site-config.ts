@@ -35,6 +35,12 @@ export const SEO_PAGES = {
       "Get in touch with Prime Link Technologies for quotes, product enquiries and IT support. Call or WhatsApp 0703 617164. We respond quickly.",
     path: "/contact",
   },
+  clients: {
+    title: "Our Clients | Prime Link Technologies",
+    description:
+      "Discover the businesses we partner with across various industries. See how Prime Link Technologies supports our trusted clients with technology solutions.",
+    path: "/clients",
+  },
   checkout: {
     title: "Checkout | Prime Link Technologies",
     description: "Complete your order securely with Prime Link Technologies.",

@@ -15,6 +15,7 @@ import Checkout from "./pages/Checkout.tsx";
 import AdminLogin from "./pages/AdminLogin.tsx";
 import AdminDashboard from "./pages/AdminDashboard.tsx";
 import AdminMessages from "./pages/AdminMessages.tsx";
+import ClientsPage from "./pages/ClientsPage.tsx";
 import { AdminLayout } from "@/components/admin/AdminLayout";
 import NotFound from "./pages/NotFound.tsx";
 import { SEO_PAGES } from "@/lib/seo/site-config";
@@ -46,6 +47,10 @@ const App = () => (
                   <Route
                     path="/about"
                     element={<SectionHome section="about" metadata={SEO_PAGES.about} />}
+                  />
+                  <Route
+                    path="/clients"
+                    element={<ClientsPage metadata={SEO_PAGES.clients} />}
                   />
                   <Route
                     path="/contact"
