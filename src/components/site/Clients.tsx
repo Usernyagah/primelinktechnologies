@@ -2,12 +2,12 @@ import { ArrowUpRight } from "lucide-react";
 
 const clients = [
   {
-    name: "Nika's Realtors",
+    name: "Nikas Realty",
     url: "https://nikasrealtors.com",
     description: "Real estate platform providing property listings and services",
   },
   {
-    name: "Kotek Wema",
+    name: "Kote Kwema",
     url: "https://kotekwema.com",
     description: "Digital solutions and business services",
   },
