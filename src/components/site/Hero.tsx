@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 
 export const Hero = () => (
-  <section id="home" className="relative overflow-hidden bg-[#0B0F19]">
+  <section id="home" className="bg-[#0B0F19]">
     <div className="container-px grid lg:grid-cols-12 gap-10 py-20 lg:py-28 items-center">
       <div className="lg:col-span-6 animate-fade-up">
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
