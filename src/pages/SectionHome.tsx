@@ -10,6 +10,7 @@ import { Categories } from "@/components/site/Categories";
 import { Shop } from "@/components/site/Shop";
 import { ServicesList } from "@/components/site/ServicesList";
 import { Business } from "@/components/site/Business";
+import { Clients } from "@/components/site/Clients";
 import { Contact } from "@/components/site/Contact";
 
 interface SectionHomeProps {
@@ -55,6 +56,10 @@ export const SectionHome = ({ section, metadata }: SectionHomeProps) => {
             </div>
           </div>
         </div>
+      </section>
+
+      <section id="clients">
+        <Clients />
       </section>
 
       <Testimonials />
