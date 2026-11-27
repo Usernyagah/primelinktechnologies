@@ -37,7 +37,7 @@ const ICON_MAP: Record<string, any> = {
 
 export const ServicesList = () => {
   return (
-    <section className="py-20 lg:py-28 bg-secondary/20">
+    <section className="py-20 lg:py-28 bg-secondary">
       <div className="container-px">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="eyebrow">Our Expertise</span>
@@ -51,18 +51,18 @@ export const ServicesList = () => {
           {services.map((s) => {
             const Icon = ICON_MAP[s.icon] || Globe;
             return (
-              <div 
-                key={s.id} 
-                className="group overflow-hidden rounded-2xl border border-border/50 bg-surface/50 backdrop-blur-sm hover:border-accent/50 transition-all flex flex-col"
+              <div
+                key={s.id}
+                className="group overflow-hidden rounded-2xl border-2 border-border bg-surface flex flex-col"
               >
                 <div className="relative h-48 w-full overflow-hidden">
-                  <img 
-                    src={s.image} 
-                    alt={s.title} 
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" 
+                  <img
+                    src={s.image}
+                    alt={s.title}
+                    className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
-                  <div className="absolute bottom-4 left-4 h-10 w-10 rounded-xl bg-accent/20 backdrop-blur-md flex items-center justify-center border border-accent/20 text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-all">
+                  <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+                  <div className="absolute bottom-4 left-4 h-10 w-10 rounded-xl bg-accent flex items-center justify-center border-2 border-accent text-white">
                     <Icon className="h-5 w-5" />
                   </div>
                 </div>
@@ -71,11 +71,11 @@ export const ServicesList = () => {
                   <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                     {s.description}
                   </p>
-                  <a 
+                  <a
                     href={`https://wa.me/254703617164?text=${encodeURIComponent(`Hi, I'm interested in a demo for ${s.title}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto inline-flex items-center justify-center rounded-lg bg-accent/10 border border-accent/20 px-4 py-2 text-xs font-semibold text-accent hover:bg-accent hover:text-accent-foreground transition-all w-full"
+                    className="mt-auto inline-flex items-center justify-center rounded-lg bg-accent border-2 border-accent px-4 py-2 text-xs font-semibold text-white hover:bg-accent-foreground transition-colors w-full"
                   >
                     Request a Demo
                   </a>

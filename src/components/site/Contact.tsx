@@ -71,7 +71,7 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 border-t border-accent/20 bg-surface/60">
+    <section id="contact" className="py-20 lg:py-28 border-t-2 border-accent bg-surface/60">
       <div className="container-px grid lg:grid-cols-2 gap-12">
         <div>
           <span className="eyebrow">Get in touch</span>
@@ -103,7 +103,7 @@ export const Contact = () => {
             })}
           </div>
         </div>
-        <form onSubmit={submit} className="rounded-xl border border-accent/20 bg-card p-6 sm:p-8 flex flex-col gap-4 shadow-lg shadow-accent/10" noValidate>
+        <form onSubmit={submit} className="rounded-xl border-2 border-accent bg-card p-6 sm:p-8 flex flex-col gap-4" noValidate>
           <div>
             <label htmlFor="name" className="text-xs font-medium text-muted-foreground">Name</label>
             <input
@@ -111,7 +111,7 @@ export const Contact = () => {
               value={form.name}
               maxLength={100}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="mt-1.5 w-full rounded-md bg-secondary/60 border border-border px-3 py-2.5 text-sm outline-none focus:border-accent transition-colors"
+              className="mt-1.5 w-full rounded-md bg-secondary border-2 border-border px-3 py-2.5 text-sm outline-none focus:border-accent transition-colors"
             />
             {errors.name && <p className="mt-1 text-xs text-destructive">{errors.name}</p>}
           </div>
@@ -123,7 +123,7 @@ export const Contact = () => {
               value={form.email}
               maxLength={255}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="mt-1.5 w-full rounded-md bg-secondary/60 border border-border px-3 py-2.5 text-sm outline-none focus:border-accent transition-colors"
+              className="mt-1.5 w-full rounded-md bg-secondary border-2 border-border px-3 py-2.5 text-sm outline-none focus:border-accent transition-colors"
             />
             {errors.email && <p className="mt-1 text-xs text-destructive">{errors.email}</p>}
           </div>
@@ -135,14 +135,14 @@ export const Contact = () => {
               value={form.message}
               maxLength={1000}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="mt-1.5 w-full rounded-md bg-secondary/60 border border-border px-3 py-2.5 text-sm outline-none focus:border-accent transition-colors resize-none"
+              className="mt-1.5 w-full rounded-md bg-secondary border-2 border-border px-3 py-2.5 text-sm outline-none focus:border-accent transition-colors resize-none"
             />
             {errors.message && <p className="mt-1 text-xs text-destructive">{errors.message}</p>}
           </div>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 inline-flex items-center justify-center gap-2 rounded-md gradient-blue-gold px-5 py-3 text-sm font-semibold text-white hover:brightness-110 transition-all disabled:opacity-60 shadow-lg shadow-accent/20"
+            className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-accent-foreground transition-colors disabled:opacity-60"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             {isSubmitting ? "Sending..." : "Send message"}

@@ -17,17 +17,17 @@ export const CartDrawer = () => {
     <>
       <div
         onClick={() => setOpen(false)}
-        className={`fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity ${
+        className={`fixed inset-0 z-50 bg-black transition-opacity ${
           open ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       />
       <aside
-        className={`fixed right-0 top-0 z-50 h-full w-full sm:w-[420px] bg-surface border-l border-border flex flex-col transition-transform duration-300 ${
+        className={`fixed right-0 top-0 z-50 h-full w-full sm:w-[420px] bg-surface border-l-2 border-border flex flex-col transition-transform duration-300 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
         aria-hidden={!open}
       >
-        <header className="flex items-center justify-between p-5 border-b border-border">
+        <header className="flex items-center justify-between p-5 border-b-2 border-border">
           <div className="flex items-center gap-2">
             <ShoppingBag className="h-4 w-4 text-accent" />
             <h2 className="font-semibold">Your cart</h2>
@@ -57,7 +57,7 @@ export const CartDrawer = () => {
                     <p className="text-xs text-muted-foreground mt-0.5 truncate">{i.product.specs}</p>
                     <p className="mt-2 text-sm font-semibold tabular-nums">{formatKES(i.product.price * i.qty)}</p>
                     <div className="mt-3 flex items-center justify-between">
-                      <div className="inline-flex items-center rounded-md border border-border">
+                      <div className="inline-flex items-center rounded-md border-2 border-border">
                         <button onClick={() => dec(i.product.id)} className="grid h-7 w-7 place-items-center hover:bg-secondary transition-colors" aria-label="Decrease quantity"><Minus className="h-3 w-3" /></button>
                         <span className="px-3 text-xs tabular-nums">{i.qty}</span>
                         <button onClick={() => inc(i.product.id)} className="grid h-7 w-7 place-items-center hover:bg-secondary transition-colors" aria-label="Increase quantity"><Plus className="h-3 w-3" /></button>
@@ -74,7 +74,7 @@ export const CartDrawer = () => {
         </div>
 
         {items.length > 0 && (
-          <footer className="border-t border-border p-5 space-y-4">
+          <footer className="border-t-2 border-border p-5 space-y-4">
             <div className="flex items-center justify-between text-sm">
               <span className="text-muted-foreground">Subtotal</span>
               <span className="font-semibold text-base tabular-nums">{formatKES(total)}</span>
@@ -83,7 +83,7 @@ export const CartDrawer = () => {
             <Link
               to="/checkout"
               onClick={() => setOpen(false)}
-              className="block w-full text-center rounded-md accent-gradient px-5 py-3 text-sm font-semibold text-accent-foreground hover:brightness-110 transition-all"
+              className="block w-full text-center rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-accent-foreground transition-colors"
             >
               Proceed to checkout
             </Link>

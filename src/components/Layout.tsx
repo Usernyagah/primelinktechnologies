@@ -107,18 +107,7 @@ export const Layout = () => {
           height: "3.25rem",
           borderRadius: "9999px",
           backgroundColor: "#25D366",
-          boxShadow: "0 4px 24px 0 rgba(37,211,102,0.45), 0 2px 8px rgba(0,0,0,0.35)",
-          transition: "transform 200ms cubic-bezier(0.22,1,0.36,1), box-shadow 200ms ease",
-        }}
-        onMouseEnter={(e) => {
-          (e.currentTarget as HTMLAnchorElement).style.transform = "scale(1.1)";
-          (e.currentTarget as HTMLAnchorElement).style.boxShadow =
-            "0 6px 32px 0 rgba(37,211,102,0.6), 0 2px 8px rgba(0,0,0,0.4)";
-        }}
-        onMouseLeave={(e) => {
-          (e.currentTarget as HTMLAnchorElement).style.transform = "scale(1)";
-          (e.currentTarget as HTMLAnchorElement).style.boxShadow =
-            "0 4px 24px 0 rgba(37,211,102,0.45), 0 2px 8px rgba(0,0,0,0.35)";
+          border: "2px solid #fff",
         }}
       >
         {/* WhatsApp SVG icon */}

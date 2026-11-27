@@ -24,7 +24,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
   };
 
   return (
-    <article className="group card-hover rounded-xl border border-border bg-card overflow-hidden flex flex-col">
+    <article className="group card-hover rounded-xl border-2 border-border bg-card overflow-hidden flex flex-col">
       <Link to={`/product/${product.id}`} className="block flex-1 flex flex-col">
         <div className="relative aspect-square overflow-hidden bg-surface">
           <img
@@ -33,14 +33,14 @@ export const ProductCard = ({ product }: { product: Product }) => {
             loading="lazy"
             width={800}
             height={800}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="h-full w-full object-cover"
           />
           {hasGallery && (
             <>
               <button
                 type="button"
                 onClick={prev}
-                className="absolute left-2 top-1/2 -translate-y-1/2 p-1 rounded-full bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute left-2 top-1/2 -translate-y-1/2 p-1 rounded-full bg-background opacity-0 group-hover:opacity-100 transition-opacity"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -48,7 +48,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
               <button
                 type="button"
                 onClick={next}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full bg-background opacity-0 group-hover:opacity-100 transition-opacity"
                 aria-label="Next image"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -64,7 +64,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
                       setIndex(i);
                     }}
                     className={`h-1.5 rounded-full transition-all ${
-                      i === index ? "w-4 bg-accent" : "w-1.5 bg-background/70"
+                      i === index ? "w-4 bg-accent" : "w-1.5 bg-background"
                     }`}
                     aria-label={`Show image ${i + 1}`}
                   />
@@ -73,7 +73,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
             </>
           )}
           {product.badge && (
-            <span className="absolute top-3 left-3 rounded-md bg-background/80 backdrop-blur px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent border border-accent/30">
+            <span className="absolute top-3 left-3 rounded-md bg-background px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent border-2 border-accent">
               {product.badge}
             </span>
           )}
@@ -92,7 +92,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
         <span className="font-semibold tabular-nums">{formatKES(product.price)}</span>
         <button
           onClick={() => add(product)}
-          className="inline-flex items-center gap-1.5 rounded-md accent-gradient px-3 py-2 text-xs font-semibold text-accent-foreground hover:brightness-110 transition-all"
+          className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-xs font-semibold text-white hover:bg-accent-foreground transition-colors"
           aria-label={`Add ${product.name} to cart`}
         >
           <Plus className="h-3.5 w-3.5" /> Add

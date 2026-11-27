@@ -29,12 +29,12 @@ const SOCIAL_LINKS = [
 ];
 
 export const Footer = () => (
-  <footer id="about" className="border-t border-accent/20 bg-surface">
+  <footer id="about" className="border-t-2 border-accent bg-surface">
     <div className="container-px py-16">
       <div className="grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4">
           <div className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-md gradient-blue-gold text-white font-bold shadow-lg shadow-accent/20">P</span>
+            <span className="grid h-8 w-8 place-items-center rounded-md bg-accent text-white font-bold">P</span>
             <span className="font-semibold">Prime Link Technologies</span>
           </div>
           <p className="mt-4 text-sm text-muted-foreground max-w-sm">
@@ -79,7 +79,7 @@ export const Footer = () => (
           ))}
         </div>
       </div>
-      <div className="mt-12 pt-6 border-t border-accent/20 flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted-foreground">
+      <div className="mt-12 pt-6 border-t-2 border-accent flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted-foreground">
         <p>© {new Date().getFullYear()} Prime Link Technologies. All rights reserved.</p>
         <div className="flex gap-6">
           <a href="#" className="hover:text-gold-400 transition-colors">Privacy</a>
