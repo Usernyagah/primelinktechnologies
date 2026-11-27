@@ -44,7 +44,9 @@ export const Footer = () => (
             <p className="text-accent">info@primelinktechnologies.co.ke</p>
             <p>+254 703 617 164</p>
             <p>+254 742 628 137</p>
-            <p>Nairobi, Kenya</p>
+            <p>Tom Mboya Street, F&F Building, Shop U12, Nairobi, Kenya</p>
+            <p>Mon - Sat: 8:00 AM - 6:00 PM</p>
+            <p>Sunday: 10:00 AM - 4:00 PM</p>
           </div>
           <div className="mt-6 flex gap-4">
             {SOCIAL_LINKS.map((social) => {

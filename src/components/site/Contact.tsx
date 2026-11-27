@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Mail, Phone, MapPin, Loader2, Facebook, Instagram } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Loader2, Facebook, Instagram } from "lucide-react";
 import { FaTiktok } from "react-icons/fa";
 import { BsThreads } from "react-icons/bs";
 import { contactApi } from "@/lib/db";
@@ -83,7 +83,8 @@ export const Contact = () => {
             <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-gold-400" /> info@primelinktechnologies.co.ke</li>
             <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /> +254 703 617 164</li>
             <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /> +254 742 628 137</li>
-            <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /> Nairobi, Kenya</li>
+            <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /> Tom Mboya Street, F&F Building, Shop U12, Nairobi, Kenya</li>
+            <li className="flex items-center gap-3"><Clock className="h-4 w-4 text-accent" /> Mon - Sat: 8:00 AM - 6:00 PM</li>
           </ul>
           <div className="mt-6 flex gap-4">
             {SOCIAL_LINKS.map((social) => {
