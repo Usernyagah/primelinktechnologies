@@ -71,7 +71,7 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 border-t border-border/60 bg-surface/60">
+    <section id="contact" className="py-20 lg:py-28 border-t border-accent/20 bg-surface/60">
       <div className="container-px grid lg:grid-cols-2 gap-12">
         <div>
           <span className="eyebrow">Get in touch</span>
@@ -80,7 +80,7 @@ export const Contact = () => {
             Looking for a quote, bulk pricing or a tailored solution? Send us a message and we'll respond within one business day.
           </p>
           <ul className="mt-8 space-y-4 text-sm">
-            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /> Primelinktechnologies6@gmail.com</li>
+            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-gold-400" /> info@primelinktechnologies.co.ke</li>
             <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /> +254 703 617 164</li>
             <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /> +254 742 628 137</li>
             <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /> Nairobi, Kenya</li>
@@ -95,7 +95,7 @@ export const Contact = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-muted-foreground hover:text-gold-400 transition-colors"
                 >
                   <Icon className="h-5 w-5" />
                 </a>
@@ -103,7 +103,7 @@ export const Contact = () => {
             })}
           </div>
         </div>
-        <form onSubmit={submit} className="rounded-xl border border-border bg-card p-6 sm:p-8 flex flex-col gap-4" noValidate>
+        <form onSubmit={submit} className="rounded-xl border border-accent/20 bg-card p-6 sm:p-8 flex flex-col gap-4 shadow-lg shadow-accent/10" noValidate>
           <div>
             <label htmlFor="name" className="text-xs font-medium text-muted-foreground">Name</label>
             <input
@@ -142,7 +142,7 @@ export const Contact = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 inline-flex items-center justify-center gap-2 rounded-md accent-gradient px-5 py-3 text-sm font-semibold text-accent-foreground hover:brightness-110 transition-all disabled:opacity-60"
+            className="mt-2 inline-flex items-center justify-center gap-2 rounded-md gradient-blue-gold px-5 py-3 text-sm font-semibold text-white hover:brightness-110 transition-all disabled:opacity-60 shadow-lg shadow-accent/20"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             {isSubmitting ? "Sending..." : "Send message"}

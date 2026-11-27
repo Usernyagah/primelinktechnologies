@@ -22,14 +22,14 @@ export const Navbar = ({ onSearch, query }: Props) => {
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-surface/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-accent/20 bg-surface/80 backdrop-blur-xl">
       <div className="container-px flex h-16 items-center gap-6">
         <Link to="/" className="flex items-center gap-2 shrink-0">
-          <img src="/logo.png" alt="Prime Link Logo" className="h-10 w-10 object-cover rounded-md" />
+          <img src="/logo.png" alt="Prime Link Logo" className="h-10 w-10 object-cover rounded-md ring-1 ring-accent/30" />
           <span className="hidden sm:flex flex-col leading-none">
             <span className="text-sm font-bold tracking-tight">Prime Link</span>
             <span
-              className="text-[10px] tracking-widest text-accent uppercase"
+              className="text-[10px] tracking-widest text-gold-400 uppercase"
               style={{ fontFamily: "'Orbitron', sans-serif", letterSpacing: "0.22em" }}
             >
               Technologies
@@ -42,7 +42,7 @@ export const Navbar = ({ onSearch, query }: Props) => {
             <Link
               key={l.to}
               to={l.to}
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-muted-foreground hover:text-accent transition-colors"
             >
               {l.label}
             </Link>
@@ -78,7 +78,7 @@ export const Navbar = ({ onSearch, query }: Props) => {
           >
             <ShoppingCart className="h-4 w-4" />
             {count > 0 && (
-              <span className="absolute -top-1 -right-1 grid h-4 min-w-4 px-1 place-items-center rounded-full accent-gradient text-[10px] font-semibold text-accent-foreground">
+              <span className="absolute -top-1 -right-1 grid h-4 min-w-4 px-1 place-items-center rounded-full accent-gradient text-[10px] font-semibold text-accent-foreground shadow-lg shadow-accent/20">
                 {count}
               </span>
             )}
@@ -95,7 +95,7 @@ export const Navbar = ({ onSearch, query }: Props) => {
       </div>
 
       {searchOpen && (
-        <div className="md:hidden border-t border-border/60 px-5 py-3">
+        <div className="md:hidden border-t border-accent/20 px-5 py-3">
           <div className="flex items-center gap-2 rounded-md border border-border bg-secondary/60 px-3 py-2">
             <Search className="h-4 w-4 text-muted-foreground" />
             <input
@@ -110,13 +110,13 @@ export const Navbar = ({ onSearch, query }: Props) => {
       )}
 
       {mobileOpen && (
-        <nav className="lg:hidden border-t border-border/60 px-5 py-4 flex flex-col gap-1">
+        <nav className="lg:hidden border-t border-accent/20 px-5 py-4 flex flex-col gap-1">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
               onClick={() => setMobileOpen(false)}
-              className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors text-left w-full"
+              className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-accent transition-colors text-left w-full"
             >
               {l.label}
             </Link>

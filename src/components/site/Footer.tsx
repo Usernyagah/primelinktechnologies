@@ -29,19 +29,19 @@ const SOCIAL_LINKS = [
 ];
 
 export const Footer = () => (
-  <footer id="about" className="border-t border-border/60 bg-surface">
+  <footer id="about" className="border-t border-accent/20 bg-surface">
     <div className="container-px py-16">
       <div className="grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4">
           <div className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-md accent-gradient text-accent-foreground font-bold">P</span>
+            <span className="grid h-8 w-8 place-items-center rounded-md gradient-blue-gold text-white font-bold shadow-lg shadow-accent/20">P</span>
             <span className="font-semibold">Prime Link Technologies</span>
           </div>
           <p className="mt-4 text-sm text-muted-foreground max-w-sm">
             Reliable tech solutions for business and personal use — devices, fiscal hardware and business software, supplied and supported across the region.
           </p>
           <div className="mt-6 text-sm text-muted-foreground space-y-1">
-            <p>Primelinktechnologies6@gmail.com</p>
+            <p className="text-accent">info@primelinktechnologies.co.ke</p>
             <p>+254 703 617 164</p>
             <p>+254 742 628 137</p>
             <p>Nairobi, Kenya</p>
@@ -56,7 +56,7 @@ export const Footer = () => (
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-muted-foreground hover:text-gold-400 transition-colors"
                 >
                   <Icon className="h-5 w-5" />
                 </a>
@@ -67,11 +67,11 @@ export const Footer = () => (
         <div className="lg:col-span-8 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
           {cols.map((c) => (
             <div key={c.title}>
-              <h4 className="text-sm font-semibold">{c.title}</h4>
+              <h4 className="text-sm font-semibold text-gold-400">{c.title}</h4>
               <ul className="mt-4 space-y-2.5">
                 {c.links.map((l, index) => (
                   <li key={`${c.title}-${index}`}>
-                    <a href={l.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">{l.text}</a>
+                    <a href={l.href} className="text-sm text-muted-foreground hover:text-accent transition-colors">{l.text}</a>
                   </li>
                 ))}
               </ul>
@@ -79,11 +79,11 @@ export const Footer = () => (
           ))}
         </div>
       </div>
-      <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted-foreground">
+      <div className="mt-12 pt-6 border-t border-accent/20 flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted-foreground">
         <p>© {new Date().getFullYear()} Prime Link Technologies. All rights reserved.</p>
         <div className="flex gap-6">
-          <a href="#" className="hover:text-foreground transition-colors">Privacy</a>
-          <a href="#" className="hover:text-foreground transition-colors">Terms</a>
+          <a href="#" className="hover:text-gold-400 transition-colors">Privacy</a>
+          <a href="#" className="hover:text-gold-400 transition-colors">Terms</a>
         </div>
       </div>
     </div>
