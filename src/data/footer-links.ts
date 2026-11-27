@@ -3,19 +3,20 @@ export const FOOTER_LINKS = [
     title: "Shop", 
     links: [
       { text: "Phones", href: "/products" },
-      { text: "Laptops & Desktops", href: "/products" },
+      { text: "Business Laptops", href: "/business-laptops-nairobi" },
       { text: "Tablets", href: "/products" },
-      { text: "ETR Machines", href: "/products" },
-      { text: "Business Software", href: "/products" }
+      { text: "ETR Machines", href: "/kra-etr-machines-kenya" },
+      { text: "Business Software", href: "/pos-inventory-software" }
     ] 
   },
   { 
     title: "Business", 
     links: [
-      { text: "POS Systems", href: "/services" },
+      { text: "POS Systems", href: "/pos-inventory-software" },
       { text: "Accounting", href: "/services" },
-      { text: "Inventory", href: "/services" },
-      { text: "ETR Compliance", href: "/services" },
+      { text: "Inventory", href: "/pos-inventory-software" },
+      { text: "ETR Compliance", href: "/kra-etr-machines-kenya" },
+      { text: "School Management", href: "/school-management-system" },
       { text: "Bulk orders", href: "/contact" }
     ] 
   },

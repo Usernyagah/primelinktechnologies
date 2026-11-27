@@ -1,4 +1,5 @@
 import { Check, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import softwareImg from "@/assets/cat-software.jpg";
 
 const points = [
@@ -32,12 +33,12 @@ export const Business = () => (
           ))}
         </ul>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#contact" className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-accent-foreground transition-colors">
+          <Link to="/contact" className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-accent-foreground transition-colors">
             Request a quote <ArrowRight className="h-4 w-4" />
-          </a>
-          <a href="#shop" className="inline-flex items-center gap-2 rounded-md border-2 border-border px-5 py-3 text-sm font-semibold hover:border-accent transition-colors">
+          </Link>
+          <Link to="/kra-etr-machines-kenya" className="inline-flex items-center gap-2 rounded-md border-2 border-border px-5 py-3 text-sm font-semibold hover:border-accent transition-colors">
             View ETR machines
-          </a>
+          </Link>
         </div>
       </div>
       <div className="order-1 lg:order-2 relative rounded-2xl overflow-hidden border-2 border-border">

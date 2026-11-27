@@ -4,6 +4,7 @@ export interface Service {
   description: string;
   image: string;
   icon: string;
+  route?: string;
 }
 
 export const services: Service[] = [
@@ -12,7 +13,8 @@ export const services: Service[] = [
     title: "School Management Systems",
     description: "Comprehensive digital solutions for educational institutions to manage students, staff, and curriculum seamlessly.",
     image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop",
-    icon: "GraduationCap"
+    icon: "GraduationCap",
+    route: "/school-management-system"
   },
   {
     id: "2",

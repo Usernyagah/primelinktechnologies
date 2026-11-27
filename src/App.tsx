@@ -16,6 +16,10 @@ import AdminLogin from "./pages/AdminLogin.tsx";
 import AdminDashboard from "./pages/AdminDashboard.tsx";
 import AdminMessages from "./pages/AdminMessages.tsx";
 import ClientsPage from "./pages/ClientsPage.tsx";
+import KraEtrPage from "./pages/KraEtrPage.tsx";
+import BusinessLaptopsPage from "./pages/BusinessLaptopsPage.tsx";
+import PosInventoryPage from "./pages/PosInventoryPage.tsx";
+import SchoolManagementPage from "./pages/SchoolManagementPage.tsx";
 import { AdminLayout } from "@/components/admin/AdminLayout";
 import NotFound from "./pages/NotFound.tsx";
 import { SEO_PAGES } from "@/lib/seo/site-config";
@@ -51,6 +55,22 @@ const App = () => (
                   <Route
                     path="/clients"
                     element={<ClientsPage metadata={SEO_PAGES.clients} />}
+                  />
+                  <Route
+                    path="/kra-etr-machines-kenya"
+                    element={<KraEtrPage metadata={SEO_PAGES.kraEtrMachines} />}
+                  />
+                  <Route
+                    path="/business-laptops-nairobi"
+                    element={<BusinessLaptopsPage metadata={SEO_PAGES.businessLaptops} />}
+                  />
+                  <Route
+                    path="/pos-inventory-software"
+                    element={<PosInventoryPage metadata={SEO_PAGES.posInventorySoftware} />}
+                  />
+                  <Route
+                    path="/school-management-system"
+                    element={<SchoolManagementPage metadata={SEO_PAGES.schoolManagementSystem} />}
                   />
                   <Route
                     path="/contact"

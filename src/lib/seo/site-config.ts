@@ -41,6 +41,30 @@ export const SEO_PAGES = {
       "Discover the businesses we partner with across various industries. See how Prime Link Technologies supports our trusted clients with technology solutions.",
     path: "/clients",
   },
+  kraEtrMachines: {
+    title: "KRA eTIMS & TIMS ETR Machines Kenya | Prime Link Technologies",
+    description:
+      "Get KRA eTIMS compliant ETR machines, fiscal printers, and tax compliance setup in Kenya. Certified Electronic Tax Registers for businesses of all sizes.",
+    path: "/kra-etr-machines-kenya",
+  },
+  businessLaptops: {
+    title: "Business Laptops Nairobi | HP, Dell, Lenovo with Warranty",
+    description:
+      "Buy refurbished & new business laptops like HP EliteBook, Dell Latitude, Lenovo ThinkPad in Nairobi with warranty. Professional support and competitive prices.",
+    path: "/business-laptops-nairobi",
+  },
+  posInventorySoftware: {
+    title: "POS & Inventory Software Kenya | Retail & Hospitality Solutions",
+    description:
+      "Streamline retail, supermarket, and hospitality operations with our POS & inventory management software in Kenya. Real-time tracking and KRA compliance.",
+    path: "/pos-inventory-software",
+  },
+  schoolManagementSystem: {
+    title: "School Management System Kenya | Cloud ERP & Fee Tracking",
+    description:
+      "Modernize school operations with our cloud ERP, fee tracking, and academic management software for Kenyan schools. Streamlined administration and parent communication.",
+    path: "/school-management-system",
+  },
   checkout: {
     title: "Checkout | Prime Link Technologies",
     description: "Complete your order securely with Prime Link Technologies.",

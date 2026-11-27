@@ -1,5 +1,12 @@
 import { categories } from "@/data/products";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const categoryRoutes: Record<string, string> = {
+  "Laptops": "/business-laptops-nairobi",
+  "Phones": "/products",
+  "Tablets": "/products",
+};
 
 export const Categories = () => (
   <section id="categories" className="py-20 lg:py-28 border-t-2 border-border bg-surface/60">
@@ -15,9 +22,9 @@ export const Categories = () => (
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((c, i) => (
-          <a
+          <Link
             key={c.name}
-            href="#shop"
+            to={categoryRoutes[c.name] || "#shop"}
             className={`group card-hover relative overflow-hidden rounded-xl border-2 border-border bg-card aspect-[4/3] ${
               i === 0 ? "lg:col-span-2 lg:row-span-1 lg:aspect-[8/3]" : ""
             }`}
@@ -31,7 +38,7 @@ export const Categories = () => (
                 Shop {c.name} <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </div>
