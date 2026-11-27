@@ -142,19 +142,17 @@ async function writeStaticSitemap(productSlugs: string[]): Promise<void> {
   console.log("Wrote dist/sitemap.xml");
 }
 
+const PRODUCT_LINK_PATTERN = /\/products\/([a-zA-Z0-9][a-zA-Z0-9-]*)/g;
+const MAX_PAGES = 400;
+
 async function main() {
   const productSlugs = await getProductSlugs();
-  const routes = Array.from(
-    new Set([
-      ...STATIC_SITEMAP_ROUTES.map((route) => route.path),
-      ...productSlugs.map((slug) => `/products/${slug}`),
-    ])
-  );
+  const staticRoutes = STATIC_SITEMAP_ROUTES.map((route) => route.path);
 
-  console.log(`Prerendering ${routes.length} routes...`);
+  console.log(`Prerendering ${staticRoutes.length} static routes, then crawling product links...`);
 
-  // Write sitemap.xml before launching the browser so it exists even if
-  // prerendering fails — the static file is served directly by Vercel.
+  // Write an initial sitemap.xml before launching the browser so it exists
+  // even if prerendering fails — it is overwritten after the crawl below.
   await writeStaticSitemap(productSlugs).catch((error) => {
     console.error("Failed to write static sitemap.xml:", error);
   });
@@ -177,11 +175,15 @@ async function main() {
   }
 
   const rendered = new Map<string, string>();
+  const discoveredSlugs = new Set<string>();
+  const queue = [...staticRoutes];
+  const seen = new Set(queue);
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
 
   try {
-    for (const route of routes) {
+    while (queue.length > 0 && seen.size <= MAX_PAGES) {
+      const route = queue.shift()!;
       try {
         await page.goto(`${baseUrl}${route}`, {
           waitUntil: "domcontentloaded",
@@ -190,8 +192,21 @@ async function main() {
         await page.waitForSelector("#root", { timeout: 15_000 }).catch(() => {});
         // Allow React Query/Firestore fetches and render to settle
         await new Promise((resolve) => setTimeout(resolve, SETTLE_DELAY_MS));
-        rendered.set(route, await page.content());
+        const html = await page.content();
+        rendered.set(route, html);
         console.log(`  prerendered ${route}`);
+
+        // Discover product detail links rendered on the page (shop grid,
+        // deals, related products) so every live product gets static HTML.
+        for (const match of html.matchAll(PRODUCT_LINK_PATTERN)) {
+          const slug = match[1];
+          discoveredSlugs.add(slug);
+          const productRoute = `/products/${slug}`;
+          if (!seen.has(productRoute) && seen.size < MAX_PAGES) {
+            seen.add(productRoute);
+            queue.push(productRoute);
+          }
+        }
       } catch (error) {
         console.error(`  failed to prerender ${route}:`, error);
       }
@@ -207,7 +222,16 @@ async function main() {
     await writeFile(path.join(dir, "index.html"), html, "utf8");
   }
 
-  console.log(`Prerender complete: ${rendered.size}/${routes.length} pages written to dist/`);
+  // Rewrite the sitemap with every product slug discovered during the crawl
+  // so it reflects the live Firestore catalog rather than only seed data.
+  const finalSlugs = discoveredSlugs.size > 0 ? [...discoveredSlugs] : productSlugs;
+  await writeStaticSitemap(finalSlugs).catch((error) => {
+    console.error("Failed to write final sitemap.xml:", error);
+  });
+
+  console.log(
+    `Prerender complete: ${rendered.size} pages written to dist/ (${finalSlugs.length} product URLs in sitemap)`
+  );
 }
 
 main().catch((error) => {
