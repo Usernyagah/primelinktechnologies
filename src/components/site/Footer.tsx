@@ -2,6 +2,7 @@ import { FOOTER_LINKS } from "@/data/footer-links";
 import { Facebook, Instagram } from "lucide-react";
 import { FaTiktok } from "react-icons/fa";
 import { BsThreads } from "react-icons/bs";
+import { Link } from "react-router-dom";
 
 const cols = FOOTER_LINKS;
 
@@ -29,7 +30,7 @@ const SOCIAL_LINKS = [
 ];
 
 export const Footer = () => (
-  <footer id="about" className="border-t-2 border-accent bg-surface">
+  <footer className="border-t-2 border-accent bg-surface">
     <div className="container-px py-16">
       <div className="grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4">
@@ -73,7 +74,7 @@ export const Footer = () => (
               <ul className="mt-4 space-y-2.5">
                 {c.links.map((l, index) => (
                   <li key={`${c.title}-${index}`}>
-                    <a href={l.href} className="text-sm text-muted-foreground hover:text-accent transition-colors">{l.text}</a>
+                    <Link to={l.href} className="text-sm text-muted-foreground hover:text-accent transition-colors">{l.text}</Link>
                   </li>
                 ))}
               </ul>
@@ -84,8 +85,8 @@ export const Footer = () => (
       <div className="mt-12 pt-6 border-t-2 border-accent flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted-foreground">
         <p>© {new Date().getFullYear()} Prime Link Technologies. All rights reserved.</p>
         <div className="flex gap-6">
-          <a href="#" className="hover:text-gold-400 transition-colors">Privacy</a>
-          <a href="#" className="hover:text-gold-400 transition-colors">Terms</a>
+          <Link to="/about" className="hover:text-gold-400 transition-colors">About</Link>
+          <Link to="/contact" className="hover:text-gold-400 transition-colors">Support</Link>
         </div>
       </div>
     </div>

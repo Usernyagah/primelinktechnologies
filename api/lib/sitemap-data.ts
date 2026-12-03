@@ -22,6 +22,7 @@ export const STATIC_SITEMAP_ROUTES = [
 ] as const;
 
 export const SITE_URL = "https://primelinktechnologies.co.ke";
+export const DEFAULT_FIREBASE_PROJECT_ID = "primelink-bd151";
 
 /** Mirrors the slug derivation in src/lib/product-utils.ts normalizeProduct. */
 export function slugifyProductName(name: unknown, fallback: string): string {
@@ -33,4 +34,66 @@ export function slugifyProductName(name: unknown, fallback: string): string {
     if (slug) return slug;
   }
   return fallback;
+}
+
+type FirestoreRestValue = {
+  stringValue?: string;
+  integerValue?: string;
+  doubleValue?: number;
+  booleanValue?: boolean;
+  arrayValue?: { values?: FirestoreRestValue[] };
+  mapValue?: { fields?: Record<string, FirestoreRestValue> };
+};
+
+function decodeFirestoreValue(val: FirestoreRestValue): unknown {
+  if ("stringValue" in val) return val.stringValue;
+  if ("integerValue" in val) return Number(val.integerValue);
+  if ("doubleValue" in val) return val.doubleValue;
+  if ("booleanValue" in val) return val.booleanValue;
+  if ("arrayValue" in val) {
+    return (val.arrayValue?.values ?? []).map(decodeFirestoreValue);
+  }
+  if ("mapValue" in val) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val.mapValue?.fields ?? {})) {
+      out[k] = decodeFirestoreValue(v);
+    }
+    return out;
+  }
+  return undefined;
+}
+
+/**
+ * Fetches publicly readable products from Firestore REST API so prerendering
+ * and sitemap generation reflect live catalog items without requiring Admin SDK credentials.
+ */
+export async function fetchFirestoreProductsPublic(
+  projectId: string = DEFAULT_FIREBASE_PROJECT_ID
+): Promise<Array<Record<string, unknown> & { id: string }> | null> {
+  if (!projectId || projectId.includes("your_")) return null;
+
+  try {
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      projectId
+    )}/databases/(default)/documents/products?pageSize=200`;
+    const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) return null;
+
+    const json = (await response.json()) as {
+      documents?: Array<{ name: string; fields?: Record<string, FirestoreRestValue> }>;
+    };
+    if (!json.documents || json.documents.length === 0) return null;
+
+    return json.documents.map((doc) => {
+      const id = doc.name.split("/").pop() ?? "";
+      const decoded: Record<string, unknown> & { id: string } = { id };
+      for (const [k, v] of Object.entries(doc.fields ?? {})) {
+        const parsed = decodeFirestoreValue(v);
+        if (parsed !== undefined) decoded[k] = parsed;
+      }
+      return decoded;
+    });
+  } catch {
+    return null;
+  }
 }

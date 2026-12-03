@@ -2,15 +2,16 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { productsApi } from "@/lib/db";
-import { getProductImages } from "@/lib/product-utils";
-import { formatKES } from "@/data/products";
+import { getProductImages, normalizeProduct } from "@/lib/product-utils";
+import { formatKES, products as seedProducts } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ChevronLeft, ChevronRight, Plus, ShoppingBag, CheckCircle, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PageSEO } from "@/components/PageSEO";
-import { DEFAULT_OG_IMAGE } from "@/lib/seo/site-config";
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo/site-config";
 import { Helmet } from "react-helmet-async";
+import { ProductCard } from "@/components/site/ProductCard";
 
 const ProductDetail = () => {
   const { id, slug } = useParams<{ id: string; slug: string }>();
@@ -18,11 +19,23 @@ const ProductDetail = () => {
   const [imageIndex, setImageIndex] = useState(0);
 
   const productId = slug || id;
+  const seedFallback = productId
+    ? seedProducts.find((p) => p.id === productId || p.slug === productId)
+    : undefined;
 
   const { data: product, isLoading, isError } = useQuery({
     queryKey: ["product", productId],
     queryFn: () => productsApi.get(productId!),
     enabled: !!productId,
+    initialData: seedFallback ? normalizeProduct({ ...seedFallback }) : undefined,
+    initialDataUpdatedAt: 0,
+  });
+
+  const { data: allProducts = seedProducts } = useQuery({
+    queryKey: ["products", "All"],
+    queryFn: () => productsApi.list("All"),
+    initialData: seedProducts,
+    initialDataUpdatedAt: 0,
   });
 
   if (isLoading) {
@@ -67,33 +80,56 @@ const ProductDetail = () => {
   const images = getProductImages(product);
   const hasGallery = images.length > 1;
   const primaryImage = images[0];
-  const ogImage =
-    primaryImage.startsWith("http") ? primaryImage : DEFAULT_OG_IMAGE;
+  const ogImage = primaryImage.startsWith("http")
+    ? primaryImage
+    : primaryImage.startsWith("/") && primaryImage !== "/placeholder.svg"
+      ? `${SITE_URL}${primaryImage}`
+      : DEFAULT_OG_IMAGE;
   const productTitle = `${product.name} | Prime Link Technologies Kenya`;
   const productDescription = `${product.name} — ${product.specs}. ${formatKES(product.price)}. Buy from Prime Link Technologies with warranty and business support.`;
+  const canonicalProductUrl = `${SITE_URL}/products/${product.slug}`;
+  const relatedProducts = allProducts
+    .filter((p) => p.slug !== product.slug)
+    .sort((a, b) => Number(b.category === product.category) - Number(a.category))
+    .slice(0, 4);
 
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    "@id": `https://primelinktechnologies.co.ke/products/${product.slug}`,
+    "@id": canonicalProductUrl,
     name: product.name,
     description: productDescription,
-    image: images.map(img => img.startsWith("http") ? img : `https://primelinktechnologies.co.ke${img}`),
+    image: images.map((img) => (img.startsWith("http") ? img : `${SITE_URL}${img}`)),
     brand: {
       "@type": "Brand",
       name: "Prime Link Technologies",
     },
     offers: {
       "@type": "Offer",
-      url: `https://primelinktechnologies.co.ke/products/${product.slug}`,
+      url: canonicalProductUrl,
       priceCurrency: "KES",
       price: product.price,
-      availability: product.stockStatus === "In Stock" ? "https://schema.org/InStock" : product.stockStatus === "Pre-order" ? "https://schema.org/PreOrder" : "https://schema.org/OutOfStock",
+      availability:
+        product.stockStatus === "In Stock"
+          ? "https://schema.org/InStock"
+          : product.stockStatus === "Pre-order"
+            ? "https://schema.org/PreOrder"
+            : "https://schema.org/OutOfStock",
       seller: {
         "@type": "Organization",
         name: "Prime Link Technologies",
       },
     },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products` },
+      { "@type": "ListItem", position: 3, name: product.name, item: canonicalProductUrl },
+    ],
   };
 
   return (
@@ -108,8 +144,18 @@ const ProductDetail = () => {
         <script type="application/ld+json">
           {JSON.stringify(productSchema)}
         </script>
+        <script type="application/ld+json">
+          {JSON.stringify(breadcrumbSchema)}
+        </script>
       </Helmet>
     <div className="container-px py-10 lg:py-16">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-4">
+        <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
+        <span>/</span>
+        <Link to="/products" className="hover:text-foreground transition-colors">Products</Link>
+        <span>/</span>
+        <span className="text-foreground font-medium">{product.name}</span>
+      </nav>
       <Link
         to="/products"
         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
@@ -264,6 +310,22 @@ const ProductDetail = () => {
           </p>
         </div>
       </div>
+
+      {relatedProducts.length > 0 && (
+        <section className="mt-16 pt-12 border-t border-border/60">
+          <div className="flex items-center justify-between gap-4 mb-8 flex-wrap">
+            <h2 className="text-2xl font-bold tracking-tight">More Devices from Prime Link</h2>
+            <Link to="/products" className="text-sm font-medium text-accent hover:underline">
+              View all products
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {relatedProducts.map((related) => (
+              <ProductCard key={related.id} product={related} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
     </>
   );

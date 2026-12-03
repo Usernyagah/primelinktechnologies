@@ -19,7 +19,8 @@ interface SectionHomeProps {
 }
 
 export const SectionHome = ({ section, metadata }: SectionHomeProps) => {
-  const { query } = useOutletContext<{ query: string }>();
+  const outletContext = useOutletContext<{ query?: string } | null>();
+  const query = outletContext?.query ?? "";
   useHashScroll();
   useScrollToSection(section);
 

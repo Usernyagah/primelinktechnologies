@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && tsx scripts/prerender.ts",
-    "prerender": "tsx scripts/prerender.ts",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir .ssr-dist && tsx scripts/prerender.ts",
+    "prerender": "vite build --ssr src/entry-server.tsx --outDir .ssr-dist && tsx scripts/prerender.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

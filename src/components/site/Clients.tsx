@@ -13,16 +13,18 @@ const clients = [
   },
 ];
 
-export const Clients = () => (
+export const Clients = ({ hideHeader = false }: { hideHeader?: boolean }) => (
   <section className="py-20 lg:py-28 bg-background">
     <div className="container-px">
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <span className="eyebrow">Our Clients</span>
-        <h2 className="mt-3 text-4xl font-bold tracking-tight">Trusted by Leading Companies</h2>
-        <p className="mt-4 text-muted-foreground">
-          We're proud to partner with businesses across various industries, delivering technology solutions that drive their success.
-        </p>
-      </div>
+      {!hideHeader && (
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="eyebrow">Our Clients</span>
+          <h2 className="mt-3 text-4xl font-bold tracking-tight">Trusted by Leading Companies</h2>
+          <p className="mt-4 text-muted-foreground">
+            We're proud to partner with businesses across various industries, delivering technology solutions that drive their success.
+          </p>
+        </div>
+      )}
 
       <div className="grid gap-6 sm:grid-cols-2 max-w-4xl mx-auto">
         {clients.map((client) => (

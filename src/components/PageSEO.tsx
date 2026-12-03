@@ -14,7 +14,12 @@ export const PageSEO = ({
   ogImage = DEFAULT_OG_IMAGE,
   noindex = false,
 }: PageMetadata) => {
-  const canonicalUrl = `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`.replace(/\/$/, "") || SITE_URL;
+  const normalizedPath =
+    !path || path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
+  const canonicalUrl =
+    normalizedPath === "/"
+      ? `${SITE_URL}/`
+      : `${SITE_URL}${normalizedPath.replace(/\/$/, "")}`;
   const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`;
 
   return (
@@ -24,9 +29,6 @@ export const PageSEO = ({
       <meta name="description" content={description} />
       <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
       <link rel="canonical" href={canonicalUrl} />
-      <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
-      <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:type" content="website" />

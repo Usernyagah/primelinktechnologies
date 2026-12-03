@@ -1,32 +1,44 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import {
+  DEFAULT_FIREBASE_PROJECT_ID,
   SEED_PRODUCT_SLUGS,
   SITE_URL,
   STATIC_SITEMAP_ROUTES,
+  fetchFirestoreProductsPublic,
   slugifyProductName,
 } from "./lib/sitemap-data";
 import { getAdminFirestore } from "./lib/firebase-admin";
 
 async function getProductSlugs(): Promise<string[]> {
-  if (!process.env.FIREBASE_SERVICE_ACCOUNT) {
-    return [...SEED_PRODUCT_SLUGS];
+  if (process.env.FIREBASE_SERVICE_ACCOUNT) {
+    try {
+      const snapshot = await getAdminFirestore().collection("products").get();
+      if (!snapshot.empty) {
+        return snapshot.docs.map((doc) => {
+          const data = doc.data();
+          return (
+            (typeof data.slug === "string" && data.slug) ||
+            slugifyProductName(data.name, doc.id)
+          );
+        });
+      }
+    } catch (error) {
+      console.error("Sitemap: failed to fetch products from Firestore Admin", error);
+    }
   }
 
-  try {
-    const snapshot = await getAdminFirestore().collection("products").get();
-    if (snapshot.empty) return [...SEED_PRODUCT_SLUGS];
-
-    return snapshot.docs.map((doc) => {
-      const data = doc.data();
-      return (
+  const projectId =
+    process.env.VITE_FIREBASE_PROJECT_ID || DEFAULT_FIREBASE_PROJECT_ID;
+  const publicDocs = await fetchFirestoreProductsPublic(projectId);
+  if (publicDocs && publicDocs.length > 0) {
+    return publicDocs.map(
+      (data) =>
         (typeof data.slug === "string" && data.slug) ||
-        slugifyProductName(data.name, doc.id)
-      );
-    });
-  } catch (error) {
-    console.error("Sitemap: failed to fetch products from Firestore", error);
-    return [...SEED_PRODUCT_SLUGS];
+        slugifyProductName(data.name, data.id)
+    );
   }
+
+  return [...SEED_PRODUCT_SLUGS];
 }
 
 function escapeXml(value: string): string {
@@ -62,7 +74,7 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
 
   const urls = [
     ...STATIC_SITEMAP_ROUTES.map((route) => ({
-      loc: `${SITE_URL}${route.path === "/" ? "" : route.path}`,
+      loc: route.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${route.path}`,
       changefreq: route.changefreq,
       priority: route.priority,
     })),
@@ -72,9 +84,6 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
       priority: 0.8,
     })),
   ];
-
-  // Normalize homepage URL
-  urls[0].loc = SITE_URL;
 
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
   res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate=86400");

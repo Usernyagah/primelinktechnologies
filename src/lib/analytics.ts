@@ -10,6 +10,14 @@ export interface TrafficBucket {
 }
 
 export function createAnalyticsIdentity() {
+  if (typeof window === "undefined") {
+    return {
+      visitorId: "ssr",
+      sessionId: "ssr",
+      sessionStartedAt: 0,
+    };
+  }
+
   const createId = () => window.crypto.randomUUID();
 
   try {
